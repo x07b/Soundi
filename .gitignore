@@ -1,0 +1,11 @@
+/node_modules/
+/.next/
+/.vercel/
+/.env*
+!/.env.example
+/next-env.d.ts
+/*.tsbuildinfo
+/prisma/schema.sqlite.prisma
+/prisma/*.db*
+/public/downloads/*.exe
+/coverage/

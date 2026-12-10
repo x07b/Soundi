@@ -1,0 +1,46 @@
+{
+  "name": "soundi-website",
+  "version": "1.0.0",
+  "private": true,
+  "engines": { "node": "22.x" },
+  "scripts": {
+    "postinstall": "npm run db:generate",
+    "dev": "next dev",
+    "build": "npm run db:generate && next build",
+    "start": "next start",
+    "lint": "eslint . --max-warnings=0",
+    "test": "node scripts/test.mjs",
+    "db:generate": "node scripts/db.mjs generate",
+    "db:setup": "node scripts/db.mjs setup",
+    "db:deploy": "node scripts/db.mjs deploy",
+    "installer:prepare": "node scripts/prepare-installer.mjs"
+  },
+  "dependencies": {
+    "@next/env": "16.5.1",
+    "@prisma/client": "6.19.3",
+    "framer-motion": "15.0.2",
+    "lucide-react": "0.577.0",
+    "next": "16.5.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "4.3.5",
+    "@types/node": "22.20.8",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "eslint": "9.39.5",
+    "eslint-config-next": "16.5.1",
+    "prisma": "6.19.3",
+    "tailwindcss": "4.3.5",
+    "tsx": "4.23.15",
+    "typescript": "5.9.3"
+  },
+  "overrides": {
+    "@prisma/config": {
+      "deepmerge-ts": "8.0.2",
+      "effect": "3.22.6"
+    }
+  }
+}

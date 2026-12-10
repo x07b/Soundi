@@ -1,0 +1,71 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum OrderStatus {
+  PENDING
+  PAID
+  FAILED
+}
+
+model Order {
+  id               String      @id @default(uuid())
+  accessTokenHash  String      @unique
+  webhookTokenHash String?
+  fullName         String
+  email            String
+  currency         String
+  amount           Int
+  status           OrderStatus @default(PENDING)
+  paymentProvider  String
+  paymentReference String?     @unique
+  paymentUrl       String?
+  paidAt           DateTime?
+  emailSentAt      DateTime?
+  createdAt        DateTime    @default(now())
+  updatedAt        DateTime    @updatedAt
+  license          License?
+
+  @@index([createdAt])
+  @@index([email])
+}
+
+model License {
+  serial      String    @id
+  key         String    @unique
+  email       String
+  name        String
+  orderId     String?   @unique
+  order       Order?    @relation(fields: [orderId], references: [id], onDelete: Restrict)
+  issuedAt    DateTime
+  revoked     Boolean   @default(false)
+  pc          String?
+  activatedAt DateTime?
+
+  @@index([issuedAt])
+  @@index([email])
+}
+
+model RateBucket {
+  key       String   @id
+  count     Int
+  expiresAt DateTime
+
+  @@index([expiresAt])
+}
+
+model ContactMessage {
+  id        String   @id @default(uuid())
+  name      String
+  email     String
+  subject   String
+  message   String
+  createdAt DateTime @default(now())
+
+  @@index([createdAt])
+}
